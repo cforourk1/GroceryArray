@@ -64,13 +64,21 @@ function getSkus(items) {
     return items.map((item) => item.id +'#'+item.name +'#'+item.name.length)
 }
 
+
+//function 4
+
 /** use filter
  * @param {Item[]} items
  * @returns {Item[]} all items in the "fruit" category
  */
 function getFruits(items) {
-  // TODO
+/* I am so excited right now because it makes sense. I am filtering all items by category equal fruit
+*/
+    return items.filter((item) => item.category === "fruit")
+
 }
+
+// function 5
 
 /** filter
  * @param {Item[]} items
@@ -78,8 +86,11 @@ function getFruits(items) {
  * @returns {Item[]} all items in the given category
  */
 function getItemsByCategory(items, category) {
-  // TODO
+    return items.filter((item) => item.category === category)
+
 }
+
+//function 6
 
 /** use a filter here
  * An item is considered "cheap" if its price is $2.50 or less.
@@ -87,30 +98,49 @@ function getItemsByCategory(items, category) {
  * @returns {Item[]} all cheap items
  */
 function getCheapItems(items) {
-  // TODO
+// I needed to have it has a number and not a string when comapring the price
+    return items.filter((item) => item.price <= 2.50)
 }
+
+//function 7
 
 /** reduce
  * @param {Item[]} items
  * @returns {number} the total quantity of all items given
  */
 function countItems(items) {
-  // TODO
+ return items.reduce((total, item) => total + item.quantity, 0)
 }
+
+
+//function 8
+
 
 /**
  * @param {Item[]} items
  * @returns {number} the cost of purchasing every single item
  */
+/* total to hold the amoutn - go through each item, its qty, multiply price and add to total
+*/
 function getTotalCost(items) {
-  // TODO
+ return items.reduce((total, item) => total += item.quantity * item.price, 0 )
 }
+
+
+
+//function 9
 
 /** this one can be done in one line with reduce
  * @param {Item[]} items
  * @returns {Item} the item with the highest price
  */
 function getMostExpensiveItem(items) {
-  // TODO
+/* variable to get most expensive go through the items, and their price the ? returns true or false and puts it back into most expensive and holds it until it finds the next highest price.
+*/
+return items.reduce((mostExpensive, item) => item.price > mostExpensive.price ? item : mostExpensive)
 }
-console.log(getSkus(INVENTORY))
+
+
+//console log testing
+
+console.log(getMostExpensiveItem(INVENTORY))
