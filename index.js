@@ -22,20 +22,28 @@ const INVENTORY = [
   { id: 101, name: "sourdough", price: 5.5, category: "grains", quantity: 81 },
 ];
 
+
+//Function 1
 /**
  * @param {Item[]} items
  * @returns {number[]} ids of given items
  */
 function getIds(items) {
-  // TODO
+// map goes through the array and the properties within the array. I am returning each items ID
+  return items.map((item) => item.id)
+
 }
+
+// function 2
+
 
 /**
  * @param {Item[]} items
  * @returns {string[]} categories of given items
  */
 function getCategories(items) {
-  // TODO
+// map goes through the array and the properties within the array. I am returning each items category 
+  return items.map((item) => item.category)
 }
 
 /**
@@ -44,6 +52,7 @@ function getCategories(items) {
  * "[id]#[name]#[name length]"
  *
  * For example, the SKU of `{id: 91, name: "broccoli"}` would be "91#broccoli#8"
+ * use map
  * @param {Item[]} items
  * @returns {string[]} SKUs of given items
  */
@@ -51,7 +60,7 @@ function getSkus(items) {
   // TODO
 }
 
-/**
+/** use filter
  * @param {Item[]} items
  * @returns {Item[]} all items in the "fruit" category
  */
@@ -59,7 +68,7 @@ function getFruits(items) {
   // TODO
 }
 
-/**
+/** filter
  * @param {Item[]} items
  * @param {string} category
  * @returns {Item[]} all items in the given category
@@ -68,7 +77,7 @@ function getItemsByCategory(items, category) {
   // TODO
 }
 
-/**
+/** use a filter here
  * An item is considered "cheap" if its price is $2.50 or less.
  * @param {Item[]} items
  * @returns {Item[]} all cheap items
@@ -77,7 +86,7 @@ function getCheapItems(items) {
   // TODO
 }
 
-/**
+/** reduce
  * @param {Item[]} items
  * @returns {number} the total quantity of all items given
  */
@@ -93,10 +102,11 @@ function getTotalCost(items) {
   // TODO
 }
 
-/**
+/** this one can be done in one line with reduce
  * @param {Item[]} items
  * @returns {Item} the item with the highest price
  */
 function getMostExpensiveItem(items) {
   // TODO
 }
+console.log(getCategories(INVENTORY))
