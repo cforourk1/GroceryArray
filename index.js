@@ -42,9 +42,12 @@ function getIds(items) {
  * @returns {string[]} categories of given items
  */
 function getCategories(items) {
-// map goes through the array and the properties within the array. I am returning each items category 
+// map goes through the array and the properties within the array. I am returning each items category
   return items.map((item) => item.category)
 }
+
+
+// function 3
 
 /**
  * Vendors often use SKUs (Stock Keeping Units) to manage their inventory.
@@ -57,7 +60,8 @@ function getCategories(items) {
  * @returns {string[]} SKUs of given items
  */
 function getSkus(items) {
-  // TODO
+// I didn't have the syntax right at first with the #
+    return items.map((item) => item.id +'#'+item.name +'#'+item.name.length)
 }
 
 /** use filter
@@ -109,4 +113,4 @@ function getTotalCost(items) {
 function getMostExpensiveItem(items) {
   // TODO
 }
-console.log(getCategories(INVENTORY))
+console.log(getSkus(INVENTORY))
